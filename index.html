@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM DETECTIVE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #292929, #111 65%);
+    color: #eee8dc;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px 55px;
+}
+
+.page.active {
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.english {
+    direction: ltr;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    direction: ltr;
+    font-size: clamp(30px, 6vw, 52px);
+    letter-spacing: 4px;
+    color: #e8dfce;
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: #b9a995;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.red-line {
+    width: 75px;
+    height: 3px;
+    background: #9e2929;
+    margin: 18px auto;
+}
+
+.panel {
+    background: rgba(30, 29, 27, 0.96);
+    border: 1px solid #51483d;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 22px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.section-title {
+    direction: ltr;
+    text-align: center;
+    color: #d9c7aa;
+    letter-spacing: 2px;
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.raven-image {
+    display: block;
+    width: 420px;
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto 20px;
+    border-radius: 5px;
+}
+
+.raven-description {
+    text-align: center;
+    line-height: 2.2;
+    color: #d0c5b5;
+    font-size: 14px;
+}
+
+.raven-description strong {
+    color: #eee0c8;
+}
+
+.motto {
+    color: #c14a43;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: #24211e;
+    border: 1px solid #55483b;
+    padding: 18px 8px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.stat-label {
+    color: #b7a58e;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    color: #f0dfc4;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.missions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.mission-card {
+    background: #211f1d;
+    border: 1px solid #51483d;
+    border-radius: 7px;
+    overflow: hidden;
+    text-align: center;
+    transition: .25s;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    border-color: #a23b35;
+}
+
+.mission-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 2px solid #8d2929;
+}
+
+.mission-content {
+    padding: 18px 14px 20px;
+}
+
+.case-number {
+    direction: ltr;
+    color: #b94b43;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.mission-card h3 {
+    direction: ltr;
+    color: #e9ddca;
+    font-size: 15px;
+    min-height: 38px;
+    margin: 12px 0;
+}
+
+.mission-card p {
+    color: #bdb1a1;
+    font-size: 12px;
+    line-height: 2;
+    min-height: 48px;
+}
+
+button.primary {
+    background: #8e2929;
+    color: white;
+    border: 1px solid #b44b43;
+    padding: 12px 22px;
+    border-radius: 4px;
+    transition: .2s;
+    font-size: 13px;
+}
+
+button.primary:hover {
+    background: #ae3932;
+}
+
+button.secondary {
+    background: transparent;
+    border: 1px solid #796b59;
+    color: #e2d5c2;
+    padding: 11px 20px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+button.secondary:hover {
+    background: #37312b;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.completed-label {
+    color: #9eb58b;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.page-heading h2 {
+    direction: ltr;
+    color: #e8d9c1;
+    letter-spacing: 2px;
+    font-size: 25px;
+}
+
+.page-heading p {
+    color: #b9aa96;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.briefing {
+    border-right: 3px solid #a2342f;
+    background: #292522;
+    padding: 17px;
+    color: #d6c7b3;
+    line-height: 2.2;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.clue-number {
+    direction: ltr;
+    color: #c35a50;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.question {
+    font-size: 17px;
+    line-height: 2.1;
+    color: #f0e5d5;
+    margin: 15px 0 22px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-btn {
+    background: #292522;
+    border: 1px solid #625444;
+    border-radius: 5px;
+    color: #e4d9c9;
+    padding: 15px;
+    text-align: right;
+    line-height: 1.9;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #39312a;
+    border-color: #a23b35;
+}
+
+.feedback {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    line-height: 2.1;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.feedback.correct {
+    display: block;
+    background: #263327;
+    border: 1px solid #58714f;
+    color: #d2e4c8;
+}
+
+.feedback.wrong {
+    display: block;
+    background: #382423;
+    border: 1px solid #8e4540;
+    color: #f0c9c3;
+}
+
+.question-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.progress {
+    height: 8px;
+    background: #3b332b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #a33b35;
+    transition: .3s;
+}
+
+.certificate {
+    max-width: 800px;
+    margin: 25px auto;
+    background: #e8ddc8;
+    color: #302820;
+    padding: 42px 28px;
+    border: 8px double #5d4937;
+    outline: 2px solid #9a2929;
+    outline-offset: -15px;
+    text-align: center;
+    position: relative;
+}
+
+.certificate h2 {
+    direction: ltr;
+    letter-spacing: 3px;
+    color: #7e2927;
+    font-size: 24px;
+}
+
+.certificate h3 {
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+.certificate p {
+    line-height: 2.3;
+    font-size: 14px;
+}
+
+.certificate ul {
+    display: inline-block;
+    text-align: left;
+    direction: ltr;
+    line-height: 2.2;
+    font-size: 14px;
+}
+
+.certificate-data {
+    background: #d8c9ad;
+    padding: 15px;
+    margin: 25px auto;
+    max-width: 400px;
+    line-height: 2.5;
+    border: 1px solid #a38c6d;
+}
+
+.certificate-sign {
+    direction: ltr;
+    margin-top: 30px;
+    color: #792b28;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+.locked-message {
+    text-align: center;
+    line-height: 2.5;
+    padding: 35px 15px;
+    color: #e0c9a8;
+}
+
+.footer {
+    text-align: center;
+    color: #847969;
+    font-size: 11px;
+    margin-top: 40px;
+    direction: ltr;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 750px) {
+    .missions {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .mission-card img {
+        height: 220px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .certificate {
+        padding: 35px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<section id="homePage" class="page active">
+<div class="container">
+
+    <header class="header">
+        <h1>SYSTEM DETECTIVE</h1>
+        <div class="red-line"></div>
+        <p class="subtitle">واحد تحقیقات و بررسی مشکلات سیستم‌های رایانه‌ای</p>
+        <p class="motto">«هر مشکلی، سرنخی دارد.»</p>
+    </header>
+
+    <div class="panel">
+        <h2 class="section-title">MEET YOUR INVESTIGATOR</h2>
+
+        <img
+            src="images/پروژه.png"
+            alt="RAVEN"
+            class="raven-image"
+        >
+
+        <div class="raven-description">
+            <strong>RAVEN | بازرس ارشد سیستم‌ها</strong>
+            <p>
+                راون، بازرس ارشد واحد تحقیقات سیستم، مسئول بررسی
+                پرونده‌های فنی و کشف علت مشکلات رایانه‌ای است.
+                او با دقت، تحلیل سرنخ‌ها و بررسی شواهد،
+                به دنبال حقیقت پشت هر مشکل می‌گردد.
+            </p>
+            <p>
+                در این واحد، هیچ مشکلی بدون بررسی باقی نمی‌ماند.
+            </p>
+            <p class="motto">«هر مشکلی، سرنخی دارد.»</p>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">TOTAL XP</div>
+            <div class="stat-value" id="totalXP">0 / 120</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">COMPLETED CASES</div>
+            <div class="stat-value" id="completedCount">0 / 3</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">CURRENT RANK</div>
+            <div class="stat-value" id="currentRank">کارآگاه تازه‌کار</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">CONFIDENTIAL CASE FILES</h2>
+
+    <div class="missions">
+
+        <div class="mission-card">
+            <img src="images/case001.png" alt="CASE 001">
+            <div class="mission-content">
+                <div class="case-number">CASE NO. 001</div>
+                <h3>THE SLOW SYSTEM</h3>
+                <p>سیستم کند شده است. علت را پیدا کن و سرنخ‌ها را بررسی کن.</p>
+                <button class="primary" onclick="openMission(0)">OPEN CASE</button>
+                <div class="completed-label" id="status0"></div>
+            </div>
+        </div>
+
+        <div class="mission-card">
+            <img src="images/case002.jpg" alt="CASE 002">
+            <div class="mission-content">
+                <div class="case-number">CASE NO. 002</div>
+                <h3>THE LOST CONNECTION</h3>
+                <p>ارتباط شبکه قطع شده است. مشکل از کجاست؟</p>
+                <button class="primary" onclick="openMission(1)">OPEN CASE</button>
+                <div class="completed-label" id="status1"></div>
+            </div>
+        </div>
+
+        <div class="mission-card">
+            <img src="images/case003.jpg" alt="CASE 003">
+            <div class="mission-content">
+                <div class="case-number">CASE NO. 003</div>
+                <h3>THE MISSING SPACE</h3>
+                <p>فضای ذخیره‌سازی کم شده است. شواهد را پیدا کن.</p>
+                <button class="primary" onclick="openMission(2)">OPEN CASE</button>
+                <div class="completed-label" id="status2"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel" style="text-align:center; margin-top:30px;">
+        <h2 class="section-title">FINAL CERTIFICATE</h2>
+        <p class="subtitle">پس از تکمیل هر سه پرونده، تقدیرنامه رسمی خود را دریافت کن.</p>
+        <button class="primary" onclick="openCertificate()">VIEW CERTIFICATE</button>
+    </div>
+
+    <div class="footer">CONFIDENTIAL INVESTIGATION UNIT | RAVEN</div>
+</div>
+</section>
+
+
+<!-- MISSION PAGE -->
+<section id="missionPage" class="page">
+<div class="container">
+
+    <div class="page-heading">
+        <h2 id="missionTitle">CASE NO. 001</h2>
+        <div class="red-line"></div>
+        <p id="missionSubtitle">INVESTIGATION BRIEFING</p>
+    </div>
+
+    <div class="panel">
+        <div class="briefing" id="missionBriefing"></div>
+
+        <div class="question-footer">
+            <span class="clue-number" id="clueNumber">EVIDENCE 01</span>
+            <span class="subtitle" id="questionCounter">1 / 4</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div class="answers" id="answerButtons"></div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div class="question-footer">
+            <span class="subtitle" id="missionXP">XP: 0 / 40</span>
+            <button
+                class="primary"
+                id="nextButton"
+                onclick="nextQuestion()"
+                style="display:none;"
+            >NEXT CLUE</button>
+        </div>
+    </div>
+
+    <div style="text-align:center;">
+        <button class="secondary" onclick="goHome()">BACK TO HOME</button>
+    </div>
+
+</div>
+</section>
+
+
+<!-- CERTIFICATE PAGE -->
+<section id="certificatePage" class="page">
+<div class="container">
+
+    <div class="page-heading">
+        <h2>OFFICIAL CERTIFICATE</h2>
+        <div class="red-line"></div>
+    </div>
+
+    <div id="certificateContent"></div>
+
+    <div style="text-align:center; margin-top:25px;">
+        <button class="secondary" onclick="goHome()">BACK TO HOME</button>
+        <button
+            class="primary"
+            id="printButton"
+            onclick="window.print()"
+            style="display:none;"
+        >PRINT CERTIFICATE</button>
+    </div>
+
+</div>
+</section>
+
+
+<script>
+const missions = [
+
+{
+    title: "CASE NO. 001",
+    subtitle: "THE SLOW SYSTEM",
+    briefing: "گزارش پرونده: سرعت رایانه به شکل محسوسی کاهش پیدا کرده است. وظیفه تو بررسی برنامه‌ها و ابزارهای نگهداری سیستم است.",
+    questions: [
+
+        {
+            question: "برای مشاهده برنامه‌های در حال اجرا و میزان مصرف منابع سیستم، از کدام ابزار استفاده می‌کنیم؟",
+            answers: [
+                "Paint",
+                "Task Manager",
+                "Calculator",
+                "Notepad"
+            ],
+            correct: 1,
+            explanation: "Task Manager امکان مشاهده برنامه‌های در حال اجرا و میزان مصرف CPU و RAM را فراهم می‌کند."
+        },
+
+        {
+            question: "در ویندوز 7 برای مدیریت برنامه‌هایی که هنگام روشن شدن ویندوز اجرا می‌شوند، از کدام ابزار می‌توان کمک گرفت؟",
+            answers: [
+                "Disk Cleanup",
+                "Paint",
+                "System Configuration (msconfig)",
+                "Recycle Bin"
+            ],
+            correct: 2,
+            explanation: "در ویندوز 7 می‌توان از بخش Startup در System Configuration برای مدیریت برنامه‌های شروع به کار استفاده کرد."
+        },
+
+        {
+            question: "کدام ابزار برای پاک‌سازی فایل‌های موقت و آزاد کردن بخشی از فضای دیسک کاربرد دارد؟",
+            answers: [
+                "Disk Cleanup",
+                "Device Manager",
+                "Calculator",
+                "Control Panel"
+            ],
+            correct: 0,
+            explanation: "Disk Cleanup فایل‌های غیرضروری مانند برخی فایل‌های موقت را شناسایی می‌کند تا فضای دیسک آزاد شود."
+        },
+
+        {
+            question: "پس از نصب به‌روزرسانی یا انجام برخی تغییرات سیستمی، کدام کار می‌تواند به اعمال درست تغییرات کمک کند؟",
+            answers: [
+                "قطع برق رایانه",
+                "حذف پوشه Windows",
+                "خاموش کردن اجباری سیستم",
+                "راه‌اندازی مجدد رایانه"
+            ],
+            correct: 3,
+            explanation: "راه‌اندازی مجدد (Restart) به ویندوز فرصت می‌دهد تغییرات لازم را به‌درستی اعمال کند."
+        }
+
+    ]
+},
+
+{
+    title: "CASE NO. 002",
+    subtitle: "THE LOST CONNECTION",
+    briefing: "گزارش پرونده: رایانه به شبکه متصل نمی‌شود. باید وضعیت اتصال، کابل و درایور شبکه بررسی شود.",
+    questions: [
+
+        {
+            question: "اگر رایانه از طریق کابل به شبکه متصل می‌شود، اولین مورد فیزیکی که باید بررسی شود چیست؟",
+            answers: [
+                "رنگ پس‌زمینه دسکتاپ",
+                "کابل شبکه و اتصال درست آن",
+                "تنظیمات صدا",
+                "ساعت ویندوز"
+            ],
+            correct: 1,
+            explanation: "شل بودن کابل یا اتصال نادرست آن می‌تواند باعث قطع ارتباط شبکه شود."
+        },
+
+        {
+            question: "برای مشاهده وضعیت کارت شبکه و بررسی درایور آن در ویندوز از کدام ابزار استفاده می‌کنیم؟",
+            answers: [
+                "Paint",
+                "Notepad",
+                "Device Manager",
+                "Recycle Bin"
+            ],
+            correct: 2,
+            explanation: "Device Manager فهرست سخت‌افزارها را نشان می‌دهد و امکان بررسی وضعیت درایور کارت شبکه را فراهم می‌کند."
+        },
+
+        {
+            question: "کدام بخش ویندوز برای مشاهده و بررسی اتصال‌های شبکه کاربرد دارد؟",
+            answers: [
+                "Network and Sharing Center",
+                "Personalization",
+                "Sound",
+                "Date and Time"
+            ],
+            correct: 0,
+            explanation: "Network and Sharing Center برای مشاهده وضعیت اتصال و دسترسی به تنظیمات شبکه استفاده می‌شود."
+        },
+
+        {
+            question: "کدام دستور برای بررسی ارتباط شبکه با یک نام دامنه و همچنین بررسی عملکرد DNS مفید است؟",
+            answers: [
+                "dir",
+                "cls",
+                "mkdir",
+                "ping google.com"
+            ],
+            correct: 3,
+            explanation: "دستور ping google.com تلاش می‌کند نام دامنه را به IP تبدیل کند و سپس ارتباط را بررسی کند. البته ممکن است برخی شبکه‌ها پاسخ Ping را مسدود کنند."
+        }
+
+    ]
+},
+
+{
+    title: "CASE NO. 003",
+    subtitle: "THE MISSING SPACE",
+    briefing: "گزارش پرونده: فضای خالی یکی از درایوها کاهش یافته است. باید فایل‌های غیرضروری و برنامه‌های نصب‌شده بررسی شوند.",
+    questions: [
+
+        {
+            question: "فایل‌هایی که به سطل بازیافت منتقل شده‌اند، تا قبل از خالی کردن آن معمولاً چه وضعیتی دارند؟",
+            answers: [
+                "به طور خودکار به فایل سیستمی تبدیل می‌شوند",
+                "هنوز می‌توانند بخشی از فضای دیسک را اشغال کنند",
+                "همیشه از رایانه حذف دائمی شده‌اند",
+                "به اینترنت منتقل می‌شوند"
+            ],
+            correct: 1,
+            explanation: "فایل‌های موجود در Recycle Bin معمولاً تا زمان خالی کردن آن همچنان فضای دیسک را اشغال می‌کنند."
+        },
+
+        {
+            question: "برای بررسی و پاک‌سازی برخی فایل‌های غیرضروری ویندوز از کدام ابزار استفاده می‌شود؟",
+            answers: [
+                "Paint",
+                "Task Manager",
+                "Disk Cleanup",
+                "Calculator"
+            ],
+            correct: 2,
+            explanation: "Disk Cleanup می‌تواند برخی فایل‌های موقت و غیرضروری را شناسایی و برای پاک‌سازی پیشنهاد کند."
+        },
+
+        {
+            question: "برای مشاهده درایوهای موجود و میزان فضای آزاد هرکدام در ویندوز 7 کجا می‌رویم؟",
+            answers: [
+                "Computer",
+                "Notepad",
+                "Control Panel - Sound",
+                "Paint"
+            ],
+            correct: 0,
+            explanation: "در بخش Computer می‌توان درایوهای رایانه و ظرفیت و فضای آزاد آن‌ها را مشاهده کرد."
+        },
+
+        {
+            question: "برای حذف یک برنامه‌ی نصب‌شده و غیرضروری از روش استاندارد ویندوز 7، کدام مسیر مناسب است؟",
+            answers: [
+                "حذف پوشه Windows",
+                "پاک کردن تصادفی فایل‌های درایو C",
+                "خاموش کردن رایانه",
+                "Control Panel > Programs and Features"
+            ],
+            correct: 3,
+            explanation: "از بخش Programs and Features می‌توان برنامه‌های نصب‌شده را به روش استاندارد حذف کرد. فایل‌های ناشناخته یا سیستمی را نباید دستی پاک کرد."
+        }
+
+    ]
+}
+
+];
+
+let totalXP = 0;
+let completedMissions = [];
+let currentMission = 0;
+let currentQuestion = 0;
+let missionXP = 0;
+let questionCorrect = false;
+let answeredQuestions = [];
+
+function getRank() {
+    if (completedMissions.length === 3) {
+        return "کارآگاه حرفه‌ای";
+    }
+
+    if (completedMissions.length === 2) {
+        return "بازرس ارشد";
+    }
+
+    if (completedMissions.length === 1) {
+        return "بازرس تازه‌کار";
+    }
+
+    return "کارآگاه تازه‌کار";
+}
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+function updateHome() {
+    document.getElementById("totalXP").innerText = totalXP + " / 120";
+    document.getElementById("completedCount").innerText =
+        completedMissions.length + " / 3";
+
+    document.getElementById("currentRank").innerText = getRank();
+
+    for (let i = 0; i < 3; i++) {
+        let status = document.getElementById("status" + i);
+
+        if (completedMissions.includes(i)) {
+            status.innerText = "✓ CASE COMPLETED";
+        } else {
+            status.innerText = "";
+        }
+    }
+}
+
+function goHome() {
+    updateHome();
+    showPage("homePage");
+}
+
+function openMission(index) {
+    currentMission = index;
+
+    if (completedMissions.includes(index)) {
+        showMissionCompleted();
+        return;
+    }
+
+    currentQuestion = 0;
+    missionXP = 0;
+    answeredQuestions = [false, false, false, false];
+
+    document.getElementById("missionTitle").innerText =
+        missions[index].title;
+
+    document.getElementById("missionSubtitle").innerText =
+        missions[index].subtitle;
+
+    document.getElementById("missionBriefing").innerText =
+        missions[index].briefing;
+
+    showPage("missionPage");
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const mission = missions[currentMission];
+    const question = mission.questions[currentQuestion];
+
+    questionCorrect = false;
+
+    document.getElementById("clueNumber").innerText =
+        "EVIDENCE 0" + (currentQuestion + 1);
+
+    document.getElementById("questionCounter").innerText =
+        (currentQuestion + 1) + " / 4";
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / 4 * 100) + "%";
+
+    document.getElementById("questionText").innerText =
+        question.question;
+
+    document.getElementById("missionXP").innerText =
+        "XP: " + missionXP + " / 40";
+
+    const answersContainer = document.getElementById("answerButtons");
+    answersContainer.innerHTML = "";
+
+    question.answers.forEach(function(answer, index) {
+        const button = document.createElement("button");
+
+        button.className = "answer-btn";
+        button.innerText = answer;
+
+        button.onclick = function() {
+            checkAnswer(index);
+        };
+
+        answersContainer.appendChild(button);
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback";
+    feedback.innerText = "";
+
+    document.getElementById("nextButton").style.display = "none";
+}
+
+function checkAnswer(selectedIndex) {
+    if (questionCorrect) {
+        return;
+    }
+
+    const question =
+        missions[currentMission].questions[currentQuestion];
+
+    const buttons = document.querySelectorAll(".answer-btn");
+    const feedback = document.getElementById("feedback");
+
+    if (selectedIndex === question.correct) {
+        questionCorrect = true;
+
+        if (!answeredQuestions[currentQuestion]) {
+            totalXP += 10;
+            missionXP += 10;
+            answeredQuestions[currentQuestion] = true;
+        }
+
+        buttons.forEach(function(button) {
+            button.disabled = true;
+        });
+
+        feedback.className = "feedback correct";
+        feedback.innerText =
+            "✓ پاسخ درست است، بازرس!\n" +
+            question.explanation +
+            "\n\n۱۰ امتیاز دریافت کردی.";
+
+        document.getElementById("missionXP").innerText =
+            "XP: " + missionXP + " / 40";
+
+        document.getElementById("nextButton").style.display = "inline-block";
+
+        if (currentQuestion === 3) {
+            document.getElementById("nextButton").innerText =
+                "COMPLETE CASE";
+        } else {
+            document.getElementById("nextButton").innerText =
+                "NEXT CLUE";
+        }
+
+    } else {
+        feedback.className = "feedback wrong";
+        feedback.innerText =
+            "✗ این پاسخ درست نیست. دوباره بررسی کن!\n" +
+            question.explanation;
+    }
+}
+
+function nextQuestion() {
+    if (!questionCorrect) {
+        return;
+    }
+
+    if (currentQuestion < 3) {
+        currentQuestion++;
+        renderQuestion();
+    } else {
+        completeMission();
+    }
+}
+
+function completeMission() {
+    if (!completedMissions.includes(currentMission)) {
+        completedMissions.push(currentMission);
+    }
+
+    showPage("missionPage");
+
+    document.getElementById("missionTitle").innerText =
+        "CASE COMPLETED";
+
+    document.getElementById("missionSubtitle").innerText =
+        "INVESTIGATION REPORT";
+
+    document.getElementById("missionBriefing").innerText =
+        "تبریک بازرس! تمام سرنخ‌های این پرونده را با موفقیت بررسی کردی.";
+
+    document.getElementById("clueNumber").innerText =
+        "MISSION COMPLETE";
+
+    document.getElementById("questionCounter").innerText = "4 / 4";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("questionText").innerText =
+        "پرونده با موفقیت بسته شد.";
+
+    document.getElementById("answerButtons").innerHTML = "";
+
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback correct";
+    feedback.innerText =
+        "۴۰ امتیاز از این پرونده قابل دریافت بود.\n" +
+        "امتیاز کسب‌شده: " + missionXP +
+        "\nدرجه فعلی: " + getRank();
+
+    document.getElementById("missionXP").innerText =
+        "XP: " + missionXP + " / 40";
+
+    document.getElementById("nextButton").style.display = "none";
+
+    const next = document.createElement("button");
+    next.className = "primary";
+    next.innerText = "BACK TO HOME";
+    next.onclick = goHome;
+
+    document.querySelector("#missionPage .container").appendChild(next);
+
+    updateHome();
+}
+
+function showMissionCompleted() {
+    showPage("missionPage");
+
+    document.getElementById("missionTitle").innerText =
+        missions[currentMission].title;
+
+    document.getElementById("missionSubtitle").innerText =
+        "CASE ALREADY COMPLETED";
+
+    document.getElementById("missionBriefing").innerText =
+        "این پرونده قبلاً تکمیل شده است. برای جلوگیری از ثبت دوباره امتیاز، امکان انجام مجدد آن وجود ندارد.";
+
+    document.getElementById("clueNumber").innerText =
+        "CASE CLOSED";
+
+    document.getElementById("questionCounter").innerText = "4 / 4";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("questionText").innerText =
+        "این پرونده با موفقیت بسته شده است.";
+
+    document.getElementById("answerButtons").innerHTML = "";
+
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback correct";
+    feedback.innerText = "پرونده تکمیل شده است. می‌توانی پرونده بعدی را بررسی کنی.";
+
+    document.getElementById("missionXP").innerText = "CASE COMPLETED";
+    document.getElementById("nextButton").style.display = "none";
+}
+
+function openCertificate() {
+    showPage("certificatePage");
+
+    const content = document.getElementById("certificateContent");
+    const printButton = document.getElementById("printButton");
+
+    if (completedMissions.length !== 3) {
+        const remaining = 3 - completedMissions.length;
+
+        content.innerHTML =
+            '<div class="panel locked-message">' +
+            '<h2 class="section-title">CERTIFICATE LOCKED</h2>' +
+            '<p>برای دریافت تقدیرنامه رسمی، ابتدا باید هر سه پرونده را تکمیل کنی.</p>' +
+            '<p>تعداد پرونده‌های باقی‌مانده: ' + remaining + '</p>' +
+            '</div>';
+
+        printButton.style.display = "none";
+        return;
+    }
+
+    printButton.style.display = "inline-block";
+
+    content.innerHTML = `
+        <div class="certificate">
+            <h2>SYSTEM DETECTIVE</h2>
+            <div class="red-line"></div>
+
+            <h3>تقدیرنامه رسمی</h3>
+
+            <p>
+                به پاس تلاش، دقت و پشتکار در انجام تحقیقات فنی،
+                بررسی سرنخ‌ها و تکمیل پرونده‌های تخصصی سیستم.
+            </p>
+
+            <p>
+                این تقدیرنامه به پاس موفقیت در بررسی سه پرونده زیر اهدا می‌شود:
+            </p>
+
+            <ul>
+                <li>THE SLOW SYSTEM</li>
+                <li>THE LOST CONNECTION</li>
+                <li>THE MISSING SPACE</li>
+            </ul>
+
+            <div class="certificate-data">
+                <div>امتیاز نهایی: ${totalXP} از ۱۲۰</div>
+                <div>درجه نهایی: ${getRank()}</div>
+            </div>
+
+            <div class="certificate-sign">
+                RAVEN<br>
+                Senior Systems Investigator
+            </div>
+
+            <p class="motto">«هر مشکلی، سرنخی دارد.»</p>
+        </div>
+    `;
+}
+
+updateHome();
+</script>
+
+</body>
+</html>
